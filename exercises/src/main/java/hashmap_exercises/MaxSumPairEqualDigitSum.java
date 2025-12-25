@@ -1,5 +1,8 @@
 package hashmap_exercises;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * LeetCode 2342 - Max Sum of a Pair With Equal Sum of Digits
  *
@@ -23,7 +26,7 @@ public class MaxSumPairEqualDigitSum {
     /**
      * @param nums input array
      * @return maximum sum of a pair of numbers sharing the same digit sum,
-     *         or -1 if no such pair exists
+     * or -1 if no such pair exists
      */
     public int maximumSum(int[] nums) {
         // TODO: implement
@@ -37,7 +40,20 @@ public class MaxSumPairEqualDigitSum {
         //     else,
         //        store nums[i] as bestSoFar.
         // - Return answer.
-        return -1;
+        Map<Integer, Integer> map = new HashMap<>();
+        int answer = -1;
+            for (int num : nums) {
+                int numtotal = digitSum(num); //2
+                if (map.containsKey(numtotal)) { //empty
+                    int prevbest = map.get(numtotal);
+                    int bestSoFar = prevbest + num;
+                    answer = Math.max(answer, bestSoFar);
+                }
+                if (!map.containsKey(numtotal) || num > map.get(numtotal)) {
+                    map.put(numtotal, num);
+                }
+            }
+        return answer;
     }
 
     /**
